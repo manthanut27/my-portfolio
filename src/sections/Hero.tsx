@@ -111,7 +111,7 @@ export const Hero: React.FC<HeroProps> = () => {
         className="pt-16 sm:pt-20"
         interactive={true}
         particleDensity={isMobileDevice ? 0.6 : 1}
-        showCredit={true}
+        showCredit={false}
       />
 
       {/* Down Scroll Indicator */}

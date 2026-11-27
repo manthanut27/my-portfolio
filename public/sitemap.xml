@@ -9,24 +9,24 @@
 
   <!-- Main Homepage / Portfolio -->
   <url>
-    <loc>https://manthanut.site/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <loc>https://www.manthanut.site/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
 
     <!-- Visual assets for Google Image crawler -->
     <image:image>
-      <image:loc>https://manthanut.site/og-image.png</image:loc>
+      <image:loc>https://www.manthanut.site/og-image.png</image:loc>
       <image:title>Manthan Utekar — Creative Developer &amp; Full-Stack Engineer</image:title>
       <image:caption>Interactive WebGL showcases and scalable full-stack applications portfolio preview</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://manthanut.site/quiz-image.png</image:loc>
+      <image:loc>https://www.manthanut.site/quiz-image.png</image:loc>
       <image:title>Interactive Quiz Application Showcase</image:title>
       <image:caption>Web-based quiz application evaluating frontend engineering skills</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://manthanut.site/react-animation.png</image:loc>
+      <image:loc>https://www.manthanut.site/react-animation.png</image:loc>
       <image:title>React 3D Animations &amp; WebGL Showcase</image:title>
       <image:caption>Curtain reveals, circular clip-path transitions, and 3D card carousel</image:caption>
     </image:image>
@@ -34,8 +34,8 @@
 
   <!-- Resume PDF Document for Search Bots -->
   <url>
-    <loc>https://manthanut.site/resume.pdf</loc>
-    <lastmod>2026-10-09</lastmod>
+    <loc>https://www.manthanut.site/resume.pdf</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
