@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Send, CheckCircle2, AlertTriangle, Github, Linkedin, Mail, Copy, Check, Clock, MapPin } from 'lucide-react';
 import { SpotlightCard } from '../components/ui/SpotlightCard';
 import { Magnetic } from '../components/ui/Magnetic';
@@ -20,6 +20,7 @@ export const Contact: React.FC<ContactProps> = () => {
   const [apiError, setApiError] = useState(false);
 
   const [loading, setLoading] = useState(false);
+  const submittingRef = useRef(false);
   const [status, setStatus] = useState<'idle' | 'success'>('idle');
   const [submittedName, setSubmittedName] = useState('');
 
@@ -34,12 +35,13 @@ export const Contact: React.FC<ContactProps> = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(contactEmail);
+    void navigator.clipboard?.writeText(contactEmail);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
   const handleSubmit = async () => {
+    if (submittingRef.current) return;
     setNameError('');
     setEmailError('');
     setMessageError('');
@@ -68,6 +70,7 @@ export const Contact: React.FC<ContactProps> = () => {
 
     if (hasError) return;
 
+    submittingRef.current = true;
     setLoading(true);
 
     try {
@@ -118,6 +121,7 @@ export const Contact: React.FC<ContactProps> = () => {
       console.error('Submit API error:', err);
       setApiError(true);
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
@@ -429,7 +433,8 @@ export const Contact: React.FC<ContactProps> = () => {
                           <button
                             type="button"
                             onClick={handleSubmit}
-                            className="px-3 py-1 bg-red-900/60 hover:bg-red-800 text-white rounded-lg text-xs font-medium border border-red-700 cursor-pointer"
+                            disabled={loading}
+                            className="px-3 py-1 bg-red-900/60 hover:bg-red-800 text-white rounded-lg text-xs font-medium border border-red-700 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                           >
                             Retry send
                           </button>

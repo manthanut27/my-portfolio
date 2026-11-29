@@ -456,11 +456,12 @@ export const Projects: React.FC<ProjectsProps> = () => {
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
                   className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
                   aria-label="Clear search"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -472,10 +473,12 @@ export const Projects: React.FC<ProjectsProps> = () => {
           <div className="w-full p-3 bg-slate-900 text-white rounded-lg flex items-center justify-between gap-3 text-xs font-mono">
             <span>{comingSoonNotice}</span>
             <button
+              type="button"
               onClick={() => setComingSoonNotice(null)}
-              className="text-slate-400 hover:text-white"
+              aria-label="Dismiss status notice"
+              className="text-slate-400 hover:text-white cursor-pointer"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         )}

@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/sections/Contact.tsx": {
-    "mtime": 1795942676.3052156,
-    "seen": 1795942794.1530359,
-    "ast_hash": "f85c4d75f1f7a7f6e7f6bf132a9dfa62",
+    "mtime": 1795943556.7179594,
+    "seen": 1795943670.744114,
+    "ast_hash": "4b510cfcb52c97f864cbd2062a3feb9d",
     "semantic_hash": ""
   },
   "src/sections/Footer.tsx": {
@@ -132,15 +132,15 @@
     "semantic_hash": ""
   },
   "src/sections/Hero.tsx": {
-    "mtime": 1795942671.772364,
-    "seen": 1795942794.1530447,
-    "ast_hash": "7801514d6bda102c3176bde00b25c5ef",
+    "mtime": 1795943469.9971693,
+    "seen": 1795943670.7441237,
+    "ast_hash": "fac81bf93c0eafb83d50d1da67a1ecc0",
     "semantic_hash": ""
   },
   "src/sections/Projects.tsx": {
-    "mtime": 1795942677.3313656,
-    "seen": 1795942794.1530497,
-    "ast_hash": "18578d7bb9dfa4ba261531a227ef0e46",
+    "mtime": 1795943471.990609,
+    "seen": 1795943670.7441294,
+    "ast_hash": "c51c178fe5d2d78a15362556cd3f5445",
     "semantic_hash": ""
   },
   "src/sections/ShadowPage.tsx": {

@@ -71,7 +71,7 @@ export const Hero: React.FC<HeroProps> = () => {
   }, []);
 
   return (
-    <section id="hero" className="relative w-full min-h-screen bg-slate-50 overflow-hidden">
+    <section id="hero" className="relative w-full min-h-[540px] bg-slate-50 overflow-hidden">
       {/* Top Floating Status Badges (Building FitMirror, Availability, Age) */}
       <div className="absolute top-18 sm:top-24 left-4 sm:left-8 md:left-12 z-20 flex items-center gap-2 sm:gap-3 pointer-events-auto overflow-x-auto no-scrollbar max-w-[calc(100vw-2rem)] pb-1">
         <span className="inline-flex items-center gap-2 bg-slate-900 text-white text-[11px] sm:text-xs font-mono font-medium px-3 py-1.5 rounded-full border border-slate-800 shadow-sm shrink-0">
@@ -109,7 +109,7 @@ export const Hero: React.FC<HeroProps> = () => {
         darkBackground="#0f172a"
         textColor="#0f172a"
         accentColor="#fe6334"
-        height="100vh"
+        height="max(100vh, 540px)"
         className="pt-16 sm:pt-20"
         interactive={true}
         particleDensity={isMobileDevice ? 0.6 : 1}
@@ -124,7 +124,7 @@ export const Hero: React.FC<HeroProps> = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ delay: 1.2, duration: 0.5 }}
-            className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-slate-500 font-mono text-[10px] tracking-widest uppercase font-bold pointer-events-none z-20"
+            className="hidden xl:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-slate-500 font-mono text-[10px] tracking-widest uppercase font-bold pointer-events-none z-20"
           >
             <span>SCROLL</span>
             <div className="w-[1px] h-10 bg-slate-300 relative overflow-hidden">
