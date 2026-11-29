@@ -222,9 +222,9 @@
     "semantic_hash": "f14b2646b87832230b06026ec806719e"
   },
   "index.html": {
-    "mtime": 1795942669.6187792,
-    "seen": 1795942794.1530838,
-    "ast_hash": "be02b417223a95085e4685c16b054c19",
+    "mtime": 1795947352.234393,
+    "seen": 1795947393.823595,
+    "ast_hash": "e73c6936a1838ec0877430462ca9d0e3",
     "semantic_hash": ""
   },
   "public/resume.pdf": {
@@ -234,16 +234,10 @@
     "semantic_hash": ""
   },
   "public/favicon.svg": {
-    "mtime": 1795099310.8936164,
-    "seen": 1795099816.165098,
-    "ast_hash": "a01c6de31579c6570940cff2d941aec9",
+    "mtime": 1795947349.6856408,
+    "seen": 1795947393.8236864,
+    "ast_hash": "de512a90a28f65e4e29f75cb2de712bb",
     "semantic_hash": ""
-  },
-  "public/icons.svg": {
-    "mtime": 1782022574.911508,
-    "seen": 1795095877.8995543,
-    "ast_hash": "21c7473c592c67dc87223d49892c8f0a",
-    "semantic_hash": "21c7473c592c67dc87223d49892c8f0a"
   },
   "public/quiz-image.png": {
     "mtime": 1782022574.913965,
@@ -256,24 +250,6 @@
     "seen": 1795095877.8995612,
     "ast_hash": "653a8d32fe5748c1ff327fe8eaa26238",
     "semantic_hash": "653a8d32fe5748c1ff327fe8eaa26238"
-  },
-  "src/assets/hero.png": {
-    "mtime": 1782022574.9148827,
-    "seen": 1795095877.8995636,
-    "ast_hash": "aead493361b27e7510691c5d7072dfc1",
-    "semantic_hash": "aead493361b27e7510691c5d7072dfc1"
-  },
-  "src/assets/react.svg": {
-    "mtime": 1782022574.9148827,
-    "seen": 1795095877.899566,
-    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
-    "semantic_hash": "f0402b67b6ce880f65666bb49e841696"
-  },
-  "src/assets/vite.svg": {
-    "mtime": 1782022574.9148827,
-    "seen": 1795095877.8995676,
-    "ast_hash": "6d5180a782d64c8cf51ba01c2a2184d8",
-    "semantic_hash": "6d5180a782d64c8cf51ba01c2a2184d8"
   },
   "src/hooks/useSEO.ts": {
     "mtime": 1795941937.3604753,
@@ -288,9 +264,9 @@
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
-    "mtime": 1795099210.6375852,
-    "seen": 1795099233.0326617,
-    "ast_hash": "5d36d281f20c52a02061059acaf6da85",
+    "mtime": 1795947375.388914,
+    "seen": 1795947393.8236818,
+    "ast_hash": "b36ae2f96eac93581131376f87a651f2",
     "semantic_hash": ""
   },
   "public/og-image.png": {
