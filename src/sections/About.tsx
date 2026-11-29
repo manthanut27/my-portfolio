@@ -112,7 +112,7 @@ export const About: React.FC<AboutProps> = () => {
                   Engineering focus
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed mb-3">
-                  I'm <strong className="text-slate-900 font-medium">Manthan Utekar</strong>, a full-stack engineer based in Mumbai. I develop animation-rich, responsive web applications with a focus on code structure, fast load times, and accessibility.
+                  I'm <strong className="text-slate-900 font-medium">Manthan Utekar</strong> (<span className="font-mono text-xs text-slate-700">manthanut</span>), a full-stack engineer based in Mumbai. I develop animation-rich, responsive web applications with a focus on code structure, fast load times, and accessibility.
                 </p>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   My recent work includes custom e-commerce checkout flows (Eva Bloom), 3D vehicle configurators in WebGL (BMW M4 GT3), and real-time backend integrations using Supabase, Node.js, and Redis.
@@ -293,6 +293,12 @@ export const About: React.FC<AboutProps> = () => {
                   </div>
                   <div className="pl-4">
                     name: <span className="text-emerald-400">"Manthan Utekar"</span>;
+                  </div>
+                  <div className="pl-4">
+                    handle: <span className="text-emerald-400">"manthanut"</span>;
+                  </div>
+                  <div className="pl-4">
+                    website: <span className="text-emerald-400">"manthanut.site"</span>;
                   </div>
                   <div className="pl-4">
                     role: <span className="text-emerald-400">"Full-Stack Engineer"</span>;

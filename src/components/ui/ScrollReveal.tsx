@@ -12,22 +12,13 @@ interface ScrollRevealProps {
 
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
-  delay = 0,
-  duration = 0.55,
-  yOffset = 20,
   className = '',
-  viewportMargin = '-40px',
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: viewportMargin }}
-      transition={{
-        duration,
-        delay,
-        ease: [0.21, 0.47, 0.32, 0.98],
-      }}
+      viewport={{ once: true }}
       className={className}
     >
       {children}
@@ -40,21 +31,12 @@ export const ScrollRevealContainer: React.FC<{
   staggerChildren?: number;
   delayChildren?: number;
   className?: string;
-}> = ({ children, staggerChildren = 0.08, delayChildren = 0.05, className = '' }) => {
+}> = ({ children, className = '' }) => {
   return (
     <motion.div
-      initial="hidden"
+      initial={false}
       whileInView="visible"
-      viewport={{ once: true, margin: '-40px' }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren,
-            delayChildren,
-          },
-        },
-      }}
+      viewport={{ once: true }}
       className={className}
     >
       {children}
@@ -66,19 +48,12 @@ export const ScrollRevealItem: React.FC<{
   children: React.ReactNode;
   yOffset?: number;
   className?: string;
-}> = ({ children, yOffset = 20, className = '' }) => {
+}> = ({ children, className = '' }) => {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: yOffset },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: 0.5,
-            ease: [0.21, 0.47, 0.32, 0.98],
-          },
-        },
+        hidden: { opacity: 1, y: 0 },
+        visible: { opacity: 1, y: 0 },
       }}
       className={className}
     >

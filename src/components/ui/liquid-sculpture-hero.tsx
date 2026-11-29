@@ -1506,6 +1506,7 @@ export default function SculptureHero(props: SculptureHeroProps) {
     // a fresh canvas per engine: a released WebGL context can never be reused
     const canvas = document.createElement("canvas")
     canvas.className = "sh-canvas"
+    canvas.setAttribute("aria-hidden", "true")
     stage.appendChild(canvas)
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
     const coarse = window.matchMedia("(hover: none), (pointer: coarse)")
@@ -1658,16 +1659,15 @@ export default function SculptureHero(props: SculptureHeroProps) {
 
   return (
     <section ref={rootRef} className={"sh-root" + (className ? " " + className : "")} style={{ ...vars, ...style }}>
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       {backdropText ? (
         <div ref={backdropRef} className="sh-backdrop" aria-hidden="true">
           {backdropText}
         </div>
       ) : null}
-      <div ref={stageRef} className="sh-stage" aria-hidden="true">
-        <img ref={imgRef} className="sh-fallback" src={activeSrc} alt="" crossOrigin="anonymous" draggable={false} />
+      <div ref={stageRef} className="sh-stage">
+        <img ref={imgRef} className="sh-fallback" src={activeSrc} alt={imageAlt} crossOrigin="anonymous" draggable={false} />
       </div>
-      <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{imageAlt}</span>
 
       {showNav && (
         <nav ref={navRef} className="sh-nav" aria-label="Primary">

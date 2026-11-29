@@ -22,20 +22,25 @@ export const NumberTicker: React.FC<NumberTickerProps> = ({
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: '0px' });
-  const [displayValue, setDisplayValue] = useState(direction === 'down' ? value : 0);
+  const prevValueRef = useRef(value);
+  const [displayValue, setDisplayValue] = useState(value);
 
   useEffect(() => {
     if (!isInView) return;
 
+    const from = prevValueRef.current;
+    const to = direction === 'down' ? 0 : value;
+    if (from === to) return;
+
     // Check prefers-reduced-motion
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
-      setDisplayValue(value);
+      prevValueRef.current = to;
+      setDisplayValue(to);
       return;
     }
 
+    let rafId = 0;
     const timer = setTimeout(() => {
-      const start = direction === 'down' ? value : 0;
-      const end = direction === 'down' ? 0 : value;
       const startTime = performance.now();
       const durationMs = duration * 1000;
 
@@ -45,27 +50,31 @@ export const NumberTicker: React.FC<NumberTickerProps> = ({
 
         // Ease-out cubic: 1 - pow(1 - progress, 3)
         const easeOut = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(start + (end - start) * easeOut);
+        const current = Math.round(from + (to - from) * easeOut);
 
         setDisplayValue(current);
 
         if (progress < 1) {
-          requestAnimationFrame(step);
+          rafId = requestAnimationFrame(step);
         } else {
-          setDisplayValue(end);
+          prevValueRef.current = to;
+          setDisplayValue(to);
         }
       };
 
-      requestAnimationFrame(step);
+      rafId = requestAnimationFrame(step);
     }, delay * 1000);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [isInView, value, direction, delay, duration]);
 
   return (
     <span ref={ref} className={`tabular-nums inline-block ${className}`}>
       {prefix}
-      {displayValue.toLocaleString()}
+      {displayValue.toLocaleString('en-US')}
       {suffix}
     </span>
   );

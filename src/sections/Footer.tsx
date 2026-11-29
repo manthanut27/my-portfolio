@@ -26,12 +26,12 @@ export const Footer: React.FC = () => {
         {/* Top Tier: Brand, Status, and Quick Navigation */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-800/80">
           <div className="flex flex-col gap-1.5">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <span className="font-space font-bold text-xl text-white tracking-tight">
                 Manthan Utekar
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-800 font-mono text-[10px] text-brand-orange font-medium">
-                Full-stack engineer
+                manthanut · Full-stack engineer
               </span>
             </div>
             <p className="font-body text-xs text-slate-400 max-w-sm">
@@ -117,10 +117,14 @@ export const Footer: React.FC = () => {
         {/* Bottom Tier: Copyright & Tech Attribution */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-900 font-mono text-[11px] text-slate-500 text-center sm:text-left">
           <div>
-            © {currentYear} Manthan Utekar. All rights reserved.
+            © <span suppressHydrationWarning>{currentYear}</span> Manthan Utekar (<a href="https://www.manthanut.site/" className="hover:text-slate-300 transition-colors">manthanut</a>). All rights reserved.
           </div>
-          <div className="flex items-center gap-1.5 text-slate-500">
+          <div className="flex items-center gap-2 text-slate-500 flex-wrap justify-center">
             <span>Built with React · TypeScript · Tailwind CSS · WebGL</span>
+            <span aria-hidden="true">·</span>
+            <a href="/resume.pdf" className="hover:text-slate-300 transition-colors">Resume</a>
+            <span aria-hidden="true">·</span>
+            <a href="/llms.txt" className="hover:text-slate-300 transition-colors">llms.txt</a>
           </div>
         </div>
       </div>

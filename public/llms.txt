@@ -1,12 +1,12 @@
-# Manthan Utekar — Full-Stack Engineer
+# Manthan Utekar (manthanut) — Full-Stack Engineer
 
-> Full-Stack Engineer based in Mumbai, India (IST UTC+5:30), building production web applications, resilient backend architectures, and interactive 3D WebGL interfaces with React, Node.js, TypeScript, and Supabase. Available for hire (Hybrid / Remote).
+> Official portfolio of Manthan Utekar (also known as manthanut / manthanut27), a Full-Stack Engineer based in Mumbai, India (IST UTC+5:30), building production web applications, resilient backend architectures, and interactive 3D WebGL interfaces with React, Node.js, TypeScript, and Supabase. Available for hire (Hybrid / Remote).
 
 ## Primary Links
 
-- [Homepage](https://www.manthanut.site/): Main engineering portfolio, background, technical stack, and case studies
+- [Homepage (manthanut.site)](https://www.manthanut.site/): Main engineering portfolio, background, technical stack, and case studies
 - [Resume (PDF)](https://www.manthanut.site/resume.pdf): Downloadable software engineering resume for Manthan Utekar
-- [GitHub](https://github.com/manthanut27): Open-source repositories and project source code
+- [GitHub (@manthanut27)](https://github.com/manthanut27): Open-source repositories and project source code
 - [LinkedIn](https://linkedin.com/in/utkmanthan): Professional profile and work history
 - [Email](mailto:manthanut27@gmail.com): Direct contact inbox
 

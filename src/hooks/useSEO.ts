@@ -1,14 +1,16 @@
 import { useEffect } from 'react';
 
-export const DEFAULT_TITLE = 'Manthan Utekar | Full-Stack Engineer & Software Developer';
+export const CANONICAL_URL = 'https://www.manthanut.site/';
+export const DEFAULT_TITLE = 'Manthan Utekar (manthanut) | Full-Stack Software Engineer';
 export const DEFAULT_DESCRIPTION =
-  'Portfolio of Manthan Utekar — Full-Stack Engineer based in Mumbai. Specializing in high-performance web applications, scalable system architectures, React, TypeScript, Node.js, and Supabase.';
+  'Official portfolio of Manthan Utekar (manthanut) — Full-Stack Engineer in Mumbai building React, TypeScript, Node.js, Supabase, and WebGL web apps.';
 
 interface UseSEOOptions {
   title?: string;
   description?: string;
   enableTabNotice?: boolean;
   noIndex?: boolean;
+  canonicalUrl?: string;
 }
 
 const upsertMetaTag = (
@@ -38,10 +40,15 @@ export const useSEO = ({
   description = DEFAULT_DESCRIPTION,
   enableTabNotice = false,
   noIndex = false,
+  canonicalUrl = CANONICAL_URL,
 }: UseSEOOptions = {}) => {
   useEffect(() => {
-    // 1. Update Document Title
+    // 1. Update Document Title & meta[name="title"]
     document.title = title;
+    upsertMetaTag(['meta[name="title"]'], title, {
+      attr: 'name',
+      value: 'title',
+    });
 
     // 2. Update Primary Meta Description & Robots Directives
     upsertMetaTag(['meta[name="description"]'], description, {
@@ -50,22 +57,52 @@ export const useSEO = ({
     });
     upsertMetaTag(
       ['meta[name="robots"]'],
-      noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
+      noIndex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
       { attr: 'name', value: 'robots' }
     );
 
-    // 3. Update Open Graph Title & Description
-    upsertMetaTag(['meta[property="og:title"]'], title);
-    upsertMetaTag(['meta[property="og:description"]'], description);
+    // 3. Manage Canonical Link (avoid pointing noindex/404 pages to homepage)
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (noIndex) {
+      if (canonical) {
+        canonical.remove();
+      }
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', canonicalUrl);
+    }
 
-    // 4. Update Twitter Title & Description (fallback to legacy property= if missing)
-    upsertMetaTag(['meta[name="twitter:title"]', 'meta[property="twitter:title"]'], title);
+    // 4. Update Open Graph Title & Description
+    upsertMetaTag(['meta[property="og:title"]'], title, {
+      attr: 'property',
+      value: 'og:title',
+    });
+    upsertMetaTag(['meta[property="og:description"]'], description, {
+      attr: 'property',
+      value: 'og:description',
+    });
+
+    // 5. Update Twitter Title & Description (fallback to legacy property= if missing)
+    upsertMetaTag(['meta[name="twitter:title"]', 'meta[property="twitter:title"]'], title, {
+      attr: 'name',
+      value: 'twitter:title',
+    });
     upsertMetaTag(
       ['meta[name="twitter:description"]', 'meta[property="twitter:description"]'],
-      description
+      description,
+      {
+        attr: 'name',
+        value: 'twitter:description',
+      }
     );
 
-    // 5. Tab Visibility Handler (keeps document.title clean)
+    // 6. Tab Visibility Handler (keeps document.title clean)
     if (!enableTabNotice) return;
 
     const handleVisibilityChange = () => {
@@ -76,7 +113,7 @@ export const useSEO = ({
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [title, description, enableTabNotice, noIndex]);
+  }, [title, description, enableTabNotice, noIndex, canonicalUrl]);
 };
 
 export default useSEO;

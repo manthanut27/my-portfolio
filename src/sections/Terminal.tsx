@@ -356,6 +356,9 @@ export const Terminal: React.FC<TerminalProps> = ({ hiringManagerMode }) => {
                 <div className="flex items-center gap-2 mt-2 pt-2 border-t border-white/5">
                   <span className="text-brand-orange font-bold">manthan@portfolio %</span>
                   <input
+                    id="terminal-cli-input"
+                    name="cliCommand"
+                    aria-label="Terminal command input"
                     ref={cliInputRef}
                     type="text"
                     value={cliInput}

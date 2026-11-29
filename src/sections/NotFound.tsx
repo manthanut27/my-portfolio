@@ -5,8 +5,8 @@ import { ArrowLeft, Home } from 'lucide-react';
 
 export const NotFound: React.FC = () => {
   useSEO({
-    title: '404: Lost in Cyberspace | Manthan Utekar',
-    description: "The page you're looking for doesn't exist. Return to Manthan Utekar's portfolio.",
+    title: '404: Page Not Found | Manthan Utekar',
+    description: "The page you requested could not be found on Manthan Utekar's portfolio.",
     noIndex: true,
   });
 
@@ -40,13 +40,13 @@ export const NotFound: React.FC = () => {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <button
-            onClick={() => navigate('/')}
+          <a
+            href="/"
             className="flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-100 hover:bg-white text-slate-900 font-mono font-medium text-xs rounded-xl shadow-xs active:scale-95 cursor-pointer transition-colors"
           >
             <Home className="w-4 h-4" />
             <span>Return to portfolio</span>
-          </button>
+          </a>
         </div>
       </div>
 

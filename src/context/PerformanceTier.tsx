@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { getGPUTier } from 'detect-gpu';
 
 export type PerformanceTier = 'high' | 'mid' | 'low' | 'mobile';
 
@@ -25,6 +24,8 @@ export const PerformanceTierProvider: React.FC<{ children: React.ReactNode }> = 
         }
 
         // Get GPU tier
+        const detectGpuModule = await import('detect-gpu');
+        const getGPUTier = detectGpuModule.getGPUTier;
         const gpu = await getGPUTier();
         const cores = navigator.hardwareConcurrency ?? 4;
         // deviceMemory is in GB (default to 4 if unsupported)

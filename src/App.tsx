@@ -4,6 +4,7 @@ import { PerformanceTierProvider } from './context/PerformanceTier';
 import { useIntersectionObserver } from './hooks/useIntersectionObserver';
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
+import { About } from './sections/About';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
 import { Contact } from './sections/Contact';
@@ -11,11 +12,9 @@ import { Footer } from './sections/Footer';
 import { ShadowPage } from './sections/ShadowPage';
 import { NotFound } from './sections/NotFound';
 import { EmptyStatePage } from './sections/EmptyStatePage';
-import { useSEO } from './hooks/useSEO';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, useSEO } from './hooks/useSEO';
 
-const About = React.lazy(() => import('./sections/About'));
-
-const MainPortfolio: React.FC = () => {
+export const MainPortfolio: React.FC = () => {
   const [activeSection, setActiveSection] = useState('hero');
   const hiringManagerMode = true;
 
@@ -32,47 +31,10 @@ const MainPortfolio: React.FC = () => {
     document.documentElement.classList.add('hiring-manager-mode');
   }, []);
 
-  // Synchronize dynamic tab titles & meta descriptions based on active section
-  const getSectionSEO = () => {
-    switch (activeSection) {
-      case 'about':
-        return {
-          title: 'About — Manthan Utekar | Full-Stack Engineer',
-          description:
-            'Professional background, technical stats, and engineering credentials of Manthan Utekar, a Full-Stack Engineer based in Mumbai.',
-        };
-      case 'skills':
-        return {
-          title: 'Skills & Tech Stack — Manthan Utekar',
-          description:
-            'Technical stack and competencies of Manthan Utekar: React, Node.js, TypeScript, Next.js, Supabase, PostgreSQL, Express, and Tailwind CSS.',
-        };
-      case 'projects':
-        return {
-          title: 'Projects & Case Studies — Manthan Utekar',
-          description:
-            'Production applications, full-stack architectures, and engineering case studies built by Manthan Utekar.',
-        };
-      case 'contact':
-        return {
-          title: 'Contact & Connect — Manthan Utekar',
-          description:
-            'Get in touch with Manthan Utekar for full-time software engineering roles, full-stack development, and technical collaborations.',
-        };
-      case 'hero':
-      default:
-        return {
-          title: 'Manthan Utekar | Full-Stack Engineer & Software Developer',
-          description:
-            'Explore Manthan Utekar’s engineering credentials, architecture case studies, system performance stats, and full-stack technical background.',
-        };
-    }
-  };
-
-  const currentSEO = getSectionSEO();
+  // Keep canonical document title & meta description stable across scroll positions
   useSEO({
-    title: currentSEO.title,
-    description: currentSEO.description,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   });
 
   return (
@@ -87,15 +49,7 @@ const MainPortfolio: React.FC = () => {
       <main>
         <Hero hiringManagerMode={hiringManagerMode} />
 
-        <React.Suspense
-          fallback={
-            <div className="w-full min-h-[400px] flex items-center justify-center font-mono text-sm tracking-wider uppercase text-slate-500 bg-slate-100">
-              Loading section...
-            </div>
-          }
-        >
-          <About hiringManagerMode={hiringManagerMode} />
-        </React.Suspense>
+        <About hiringManagerMode={hiringManagerMode} />
 
         <Skills hiringManagerMode={hiringManagerMode} />
 
@@ -109,6 +63,16 @@ const MainPortfolio: React.FC = () => {
   );
 };
 
+export const AppRoutes: React.FC = () => (
+  <Routes>
+    <Route path="/" element={<MainPortfolio />} />
+    <Route path="/index.html" element={<MainPortfolio />} />
+    <Route path="/shadow" element={<ShadowPage />} />
+    <Route path="/empty" element={<EmptyStatePage />} />
+    <Route path="*" element={<NotFound />} />
+  </Routes>
+);
+
 export const App: React.FC = () => {
   return (
     <PerformanceTierProvider>
@@ -118,12 +82,7 @@ export const App: React.FC = () => {
           v7_relativeSplatPath: true,
         }}
       >
-        <Routes>
-          <Route path="/" element={<MainPortfolio />} />
-          <Route path="/shadow" element={<ShadowPage />} />
-          <Route path="/empty" element={<EmptyStatePage />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AppRoutes />
       </Router>
     </PerformanceTierProvider>
   );

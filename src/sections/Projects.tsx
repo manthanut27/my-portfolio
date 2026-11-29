@@ -443,9 +443,12 @@ export const Projects: React.FC<ProjectsProps> = () => {
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
               <input
+                id="project-search"
+                name="projectSearch"
                 type="text"
+                aria-label="Search projects"
                 placeholder="Search projects..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

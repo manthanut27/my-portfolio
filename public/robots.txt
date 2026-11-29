@@ -3,6 +3,7 @@
 
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
@@ -13,56 +14,67 @@ Allow: /*.jpg$
 Allow: /*.jpeg$
 Allow: /*.svg$
 Allow: /*.webp$
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 
 User-agent: *
 Allow: /
+Disallow: /api/
 Disallow: /empty
 Disallow: /shadow
 

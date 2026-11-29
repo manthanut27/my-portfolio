@@ -96,13 +96,15 @@ export const Hero: React.FC<HeroProps> = () => {
       <SculptureHero
         showNav={false}
         brand="Manthan Utekar"
-        eyebrow="Full-Stack Engineer · Mumbai, India"
-        headline={"Engineering systems that\nscale effortlessly."}
-        headlineAccent="scale effortlessly."
-        body="Full-Stack Developer building high-performance web applications, resilient backend architectures, and reactive interfaces with React, Node.js, TypeScript, and Supabase."
+        eyebrow="manthanut · Full-Stack Engineer · Mumbai, India"
+        headline={"Manthan Utekar.\nSystems that scale."}
+        headlineAccent="Systems that scale."
+        body="Portfolio of Manthan Utekar (manthanut) — Full-Stack Developer building high-performance web applications, resilient backend architectures, and reactive interfaces with React, Node.js, TypeScript, and Supabase."
         primaryCta={{ label: "View Selected Work", href: "#projects" }}
         secondaryCta={{ label: "Download Resume", href: "/resume.pdf" }}
         backdropText="MANTHAN"
+        imageAlt="Interactive 3D liquid particle sculpture in Manthan Utekar (manthanut) portfolio"
+        loadFonts={false}
         background="#f8fafc"
         darkBackground="#0f172a"
         textColor="#0f172a"
@@ -122,7 +124,7 @@ export const Hero: React.FC<HeroProps> = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ delay: 1.2, duration: 0.5 }}
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500 font-mono text-[10px] tracking-widest uppercase font-bold pointer-events-none z-20"
+            className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-slate-500 font-mono text-[10px] tracking-widest uppercase font-bold pointer-events-none z-20"
           >
             <span>SCROLL</span>
             <div className="w-[1px] h-10 bg-slate-300 relative overflow-hidden">

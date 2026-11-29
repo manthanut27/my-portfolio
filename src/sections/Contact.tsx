@@ -171,6 +171,7 @@ export const Contact: React.FC<ContactProps> = () => {
                 </div>
                 <Magnetic strength={0.2} className="w-full">
                   <button
+                    type="button"
                     onClick={handleCopyEmail}
                     className="w-full mt-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono font-medium border border-slate-700/60 transition-all cursor-pointer active:scale-95"
                   >
@@ -289,6 +290,7 @@ export const Contact: React.FC<ContactProps> = () => {
                     </p>
                     <Magnetic strength={0.2}>
                       <button
+                        type="button"
                         onClick={() => setStatus('idle')}
                         className="mt-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-mono text-xs font-medium transition-colors cursor-pointer"
                       >
@@ -298,16 +300,31 @@ export const Contact: React.FC<ContactProps> = () => {
                   </div>
                 ) : (
                   /* Contact Form */
-                  <div className="flex flex-col gap-4 text-left">
+                  <form
+                    noValidate
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void handleSubmit();
+                    }}
+                    className="flex flex-col gap-4 text-left"
+                  >
                     {/* Name field */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400">
+                      <label
+                        htmlFor="contact-name"
+                        className="text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400"
+                      >
                         Your name
                       </label>
                       <input
+                        id="contact-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
                         placeholder="Alex Rivera"
                         value={name}
+                        aria-invalid={Boolean(nameError)}
+                        aria-describedby={nameError ? 'contact-name-error' : undefined}
                         onChange={(e) => {
                           setName(e.target.value);
                           if (nameError) setNameError('');
@@ -317,7 +334,7 @@ export const Contact: React.FC<ContactProps> = () => {
                         } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-500 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
                       />
                       {nameError && (
-                        <span className="text-xs text-red-400 font-medium mt-0.5 ml-1">
+                        <span id="contact-name-error" role="alert" className="text-xs text-red-400 font-medium mt-0.5 ml-1">
                           {nameError}
                         </span>
                       )}
@@ -325,14 +342,22 @@ export const Contact: React.FC<ContactProps> = () => {
 
                     {/* Email field */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400">
+                      <label
+                        htmlFor="contact-email"
+                        className="text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400"
+                      >
                         Email address
                       </label>
                       <div className="relative">
                         <input
+                          id="contact-email"
+                          name="email"
                           type="email"
+                          autoComplete="email"
                           placeholder="alex@company.com"
                           value={email}
+                          aria-invalid={Boolean(emailError)}
+                          aria-describedby={emailError ? 'contact-email-error' : undefined}
                           onChange={(e) => {
                             setEmail(e.target.value);
                             if (emailError) setEmailError('');
@@ -341,10 +366,10 @@ export const Contact: React.FC<ContactProps> = () => {
                             emailError ? 'border-red-400 focus:border-red-500' : 'border-slate-800 focus:border-brand-orange'
                           } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-500 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
                         />
-                        <Mail className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
+                        <Mail className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" aria-hidden="true" />
                       </div>
                       {emailError && (
-                        <span className="text-xs text-red-400 font-medium mt-0.5 ml-1">
+                        <span id="contact-email-error" role="alert" className="text-xs text-red-400 font-medium mt-0.5 ml-1">
                           {emailError}
                         </span>
                       )}
@@ -353,7 +378,10 @@ export const Contact: React.FC<ContactProps> = () => {
                     {/* Message field */}
                     <div className="flex flex-col gap-1.5">
                       <div className="flex justify-between items-center">
-                        <label className="text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400">
+                        <label
+                          htmlFor="contact-message"
+                          className="text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400"
+                        >
                           Message
                         </label>
                         <span className="text-[11px] font-mono text-slate-500 tabular-nums">
@@ -361,9 +389,13 @@ export const Contact: React.FC<ContactProps> = () => {
                         </span>
                       </div>
                       <textarea
+                        id="contact-message"
+                        name="message"
                         placeholder="Hey Manthan, let's connect regarding..."
                         maxLength={1000}
                         value={message}
+                        aria-invalid={Boolean(messageError)}
+                        aria-describedby={messageError ? 'contact-message-error' : undefined}
                         onChange={(e) => {
                           setMessage(e.target.value);
                           if (messageError) setMessageError('');
@@ -373,7 +405,7 @@ export const Contact: React.FC<ContactProps> = () => {
                         } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-500 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
                       />
                       {messageError && (
-                        <span className="text-xs text-red-400 font-medium mt-0.5 ml-1">
+                        <span id="contact-message-error" role="alert" className="text-xs text-red-400 font-medium mt-0.5 ml-1">
                           {messageError}
                         </span>
                       )}
@@ -395,12 +427,14 @@ export const Contact: React.FC<ContactProps> = () => {
                         </p>
                         <div className="flex items-center gap-2 mt-1">
                           <button
+                            type="button"
                             onClick={handleSubmit}
                             className="px-3 py-1 bg-red-900/60 hover:bg-red-800 text-white rounded-lg text-xs font-medium border border-red-700 cursor-pointer"
                           >
                             Retry send
                           </button>
                           <button
+                            type="button"
                             onClick={handleCopyEmail}
                             className="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium border border-slate-700 cursor-pointer"
                           >
@@ -413,7 +447,7 @@ export const Contact: React.FC<ContactProps> = () => {
                     {/* Submit Button */}
                     <Magnetic strength={0.15} className="w-full">
                       <button
-                        onClick={handleSubmit}
+                        type="submit"
                         disabled={loading}
                         className="w-full h-12 sm:h-11 flex items-center justify-center gap-2 font-mono font-medium text-sm sm:text-xs bg-brand-orange hover:bg-brand-orange/90 text-white rounded-xl shadow-md transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                       >
@@ -430,7 +464,7 @@ export const Contact: React.FC<ContactProps> = () => {
                         )}
                       </button>
                     </Magnetic>
-                  </div>
+                  </form>
                 )}
               </SpotlightCard>
             </ScrollReveal>

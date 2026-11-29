@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 const BIRTH_DATE = '2006-12-27T00:00:00';
 
 export const useLiveAge = () => {
-  const [age, setAge] = useState('');
+  const [age, setAge] = useState('—');
 
   useEffect(() => {
     const calculateAge = () => {
