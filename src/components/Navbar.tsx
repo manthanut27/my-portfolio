@@ -128,9 +128,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
-                <button
+                <a
                   key={link.id}
-                  onClick={() => handleScrollTo(link.id)}
+                  href={`#${link.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleScrollTo(link.id);
+                  }}
                   className={`px-3.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1.5 ${
                     isActive
                       ? 'bg-slate-900 text-white font-medium'
@@ -141,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     {link.num}
                   </span>
                   <span>{link.name}</span>
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -200,9 +204,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
-                  <button
+                  <a
                     key={link.id}
-                    onClick={() => handleScrollTo(link.id)}
+                    href={`#${link.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleScrollTo(link.id);
+                    }}
                     className={`w-full min-h-[48px] flex items-center justify-between p-3.5 rounded-lg font-space text-lg text-left transition-all border active:scale-[0.99] ${
                       isActive
                         ? 'bg-slate-900 text-brand-orange border-slate-800'
@@ -211,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   >
                     <span>{link.name}</span>
                     <span className="font-mono text-xs text-slate-500">{link.num}</span>
-                  </button>
+                  </a>
                 );
               })}
             </div>

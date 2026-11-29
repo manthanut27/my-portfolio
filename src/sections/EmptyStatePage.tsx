@@ -8,6 +8,7 @@ export const EmptyStatePage: React.FC = () => {
   useSEO({
     title: 'Empty State // Manthan Utekar',
     description: 'Empty state page preview in Manthan Utekar’s creative engineering portfolio.',
+    noIndex: true,
   });
 
   const navigate = useNavigate();

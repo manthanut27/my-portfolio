@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1795096913.452605,
-    "seen": 1795097070.4456055,
-    "ast_hash": "58ffa1281d1cd34e85d1e8a10e13f99b",
+    "mtime": 1795939626.0161314,
+    "seen": 1795939687.370938,
+    "ast_hash": "2cb1d07af6b42fd78f299900061617dd",
     "semantic_hash": ""
   },
   "src/components/HMModeToggle.tsx": {
@@ -60,9 +60,9 @@
     "semantic_hash": "47e42fbe48c7d5c070e00bfc336d5a2d"
   },
   "src/components/Navbar.tsx": {
-    "mtime": 1795108153.09375,
-    "seen": 1795108358.1900866,
-    "ast_hash": "503fc36a40377e3fdfa8e17f6fe0ecb1",
+    "mtime": 1795939629.4587908,
+    "seen": 1795939687.3709679,
+    "ast_hash": "4940555ebb571c32c80f9657e999ba5b",
     "semantic_hash": ""
   },
   "src/context/PerformanceTier.tsx": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/sections/ShadowPage.tsx": {
-    "mtime": 1789046935.8477135,
-    "seen": 1795095877.8995132,
-    "ast_hash": "06e079545ff083c714e813d0233c3c89",
+    "mtime": 1795939634.5418096,
+    "seen": 1795939687.3710608,
+    "ast_hash": "298fbd9c559d68d997ab93a287251908",
     "semantic_hash": ""
   },
   "src/sections/Skills.tsx": {
@@ -222,9 +222,9 @@
     "semantic_hash": "f14b2646b87832230b06026ec806719e"
   },
   "index.html": {
-    "mtime": 1795106486.8614647,
-    "seen": 1795106760.0498724,
-    "ast_hash": "86bac9a232cc5429568af779324af295",
+    "mtime": 1795939566.0324035,
+    "seen": 1795939687.3711083,
+    "ast_hash": "f4a99748b136752f7460dfea28877581",
     "semantic_hash": ""
   },
   "public/resume.pdf": {
@@ -276,15 +276,15 @@
     "semantic_hash": "6d5180a782d64c8cf51ba01c2a2184d8"
   },
   "src/hooks/useSEO.ts": {
-    "mtime": 1789046088.115815,
-    "seen": 1795095877.8994899,
-    "ast_hash": "b47e8a34e64d187e1f6d68f845339b29",
+    "mtime": 1795939624.4237647,
+    "seen": 1795939687.3710182,
+    "ast_hash": "30419894127a38d7bca0c493a355cc30",
     "semantic_hash": ""
   },
   "src/sections/NotFound.tsx": {
-    "mtime": 1795100937.6385307,
-    "seen": 1795100969.2793677,
-    "ast_hash": "99f47b90c4467bc03e78505c654ac241",
+    "mtime": 1795939631.4961355,
+    "seen": 1795939687.371054,
+    "ast_hash": "2978f18e61f8aab8436e3bbd6660cc03",
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
@@ -306,15 +306,15 @@
     "semantic_hash": ""
   },
   "src/sections/EmptyStatePage.tsx": {
-    "mtime": 1789047227.968983,
-    "seen": 1795095877.8995018,
-    "ast_hash": "4f7b9c37394a38311f4fc6c71b1c78c1",
+    "mtime": 1795939632.5642903,
+    "seen": 1795939687.371042,
+    "ast_hash": "8ec978b817c615839150278a251470b8",
     "semantic_hash": ""
   },
   "public/robots.txt": {
-    "mtime": 1791535886.9292977,
-    "seen": 1795095877.8995447,
-    "ast_hash": "4c253615e567c0b616a53360d96caa2d",
+    "mtime": 1795939559.471811,
+    "seen": 1795939687.3711195,
+    "ast_hash": "a5b25982d2aa89c3a239f0dc7c1a6f66",
     "semantic_hash": ""
   },
   "components.json": {
@@ -363,6 +363,18 @@
     "mtime": 1795105312.0225282,
     "seen": 1795106210.6506696,
     "ast_hash": "2b15b0f06b739a550fc917d0d6c26345",
+    "semantic_hash": ""
+  },
+  "public/google899d4fd2333c5197.html": {
+    "mtime": 1795798471.0020206,
+    "seen": 1795939687.371112,
+    "ast_hash": "7d76a50272f39e7dc56d0b08d494e3a4",
+    "semantic_hash": ""
+  },
+  "public/llms.txt": {
+    "mtime": 1795939557.71762,
+    "seen": 1795939687.371116,
+    "ast_hash": "e15053f59731e4b54789c299d4434692",
     "semantic_hash": ""
   }
 }

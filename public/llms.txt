@@ -1,0 +1,33 @@
+# Manthan Utekar — Full-Stack Engineer
+
+> Full-Stack Engineer based in Mumbai, India (IST UTC+5:30), building production web applications, resilient backend architectures, and interactive 3D WebGL interfaces with React, Node.js, TypeScript, and Supabase. Available for hire (Hybrid / Remote).
+
+## Primary Links
+
+- [Homepage](https://www.manthanut.site/): Main engineering portfolio, background, technical stack, and case studies
+- [Resume (PDF)](https://www.manthanut.site/resume.pdf): Downloadable software engineering resume for Manthan Utekar
+- [GitHub](https://github.com/manthanut27): Open-source repositories and project source code
+- [LinkedIn](https://linkedin.com/in/utkmanthan): Professional profile and work history
+- [Email](mailto:manthanut27@gmail.com): Direct contact inbox
+
+## Selected Projects
+
+- **Eva Bloom** ([Live](https://evabloom.in), [GitHub](https://github.com/manthanut27/eva-bloom)): Jewelry e-commerce store with product galleries, dynamic cart, secure Razorpay checkout, Resend emails, Redis caching, Prisma, Supabase, Node.js, React.
+- **BMW M4 GT3** ([Live](https://bmw-m4.manthanut.site), [GitHub](https://github.com/manthanut27/bmw-m4-showcase)): Interactive 3D motorsport showcase with 360-degree rotation, paint customizer, and performance specs using Next.js, React Three Fiber (R3F), GSAP, Framer Motion, Tailwind CSS.
+- **Quiz Application** ([Live](https://quiz.manthanut.site), [GitHub](https://github.com/manthanut27/quiz)): Interactive HTML, CSS, and modern JavaScript quiz with persistent score storage and GSAP transitions.
+- **React Animations** ([Live](https://react-animation-xi.vercel.app), [GitHub](https://github.com/manthanut27/react-animation)): WebGL and scroll animation showcase with curtain reveals, clip-path transitions, and scroll-pinned circular carousel (React, Three.js, R3F, GSAP, Lenis, GLSL).
+- **FitMirror** (In development): Mobile fitness tracking app with real-time pose estimation for form feedback and repetition counting (TensorFlow.js, React Native, Expo, Python).
+
+## Technical Stack
+
+- **Frontend**: React, Next.js, Tailwind CSS, Vite, Framer Motion
+- **Backend & DB**: Node.js, Express, Supabase, PostgreSQL, Prisma ORM, Redis, Python
+- **DevOps & Tools**: Vercel, GitHub Actions, Razorpay, Zod Validation
+- **Creative 3D**: GSAP, Three.js / WebGL
+
+## Contact & Availability
+
+- Location: Mumbai, India (IST UTC+5:30) — Hybrid / Remote
+- Status: Available for hire
+- Response SLA: < 24 hours
+- Direct Email: manthanut27@gmail.com

@@ -5,6 +5,7 @@ export const ShadowPage: React.FC = () => {
   useSEO({
     title: 'Shadow Archive // Manthan Utekar',
     description: 'You found the shadow archive — a secret terminal easter egg by Manthan Utekar.',
+    noIndex: true,
   });
 
   useEffect(() => {

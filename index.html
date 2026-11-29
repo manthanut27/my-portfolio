@@ -19,6 +19,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.manthanut.site/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="https://www.manthanut.site/llms.txt" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -33,12 +34,164 @@
     <meta property="og:image:alt" content="Manthan Utekar — Full-Stack Engineer Portfolio Preview" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.manthanut.site/" />
-    <meta property="twitter:title" content="Manthan Utekar | Full-Stack Engineer & Software Developer" />
-    <meta property="twitter:description" content="Explore production applications, scalable architectures, and engineering case studies by Manthan Utekar." />
-    <meta property="twitter:image" content="https://www.manthanut.site/og-image.png" />
-    <meta property="twitter:creator" content="@manthanut27" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.manthanut.site/" />
+    <meta name="twitter:title" content="Manthan Utekar | Full-Stack Engineer & Software Developer" />
+    <meta name="twitter:description" content="Explore production applications, scalable architectures, and engineering case studies by Manthan Utekar." />
+    <meta name="twitter:image" content="https://www.manthanut.site/og-image.png" />
+    <meta name="twitter:creator" content="@manthanut27" />
+
+    <!-- Structured Data (JSON-LD) for Search & AI Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.manthanut.site/#person",
+            "name": "Manthan Utekar",
+            "jobTitle": "Full-Stack Engineer",
+            "description": "Full-Stack Engineer based in Mumbai, India, building high-performance web applications, resilient backend architectures, and interactive 3D WebGL experiences.",
+            "url": "https://www.manthanut.site/",
+            "image": "https://www.manthanut.site/og-image.png",
+            "email": "mailto:manthanut27@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Mumbai",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://github.com/manthanut27",
+              "https://linkedin.com/in/utkmanthan",
+              "https://www.manthanut.site/resume.pdf"
+            ],
+            "knowsAbout": [
+              "React",
+              "Next.js",
+              "TypeScript",
+              "Tailwind CSS",
+              "Vite",
+              "Framer Motion",
+              "Node.js",
+              "Express",
+              "Supabase",
+              "PostgreSQL",
+              "Prisma ORM",
+              "Redis",
+              "Python",
+              "Vercel",
+              "GitHub Actions",
+              "Razorpay",
+              "Zod",
+              "GSAP",
+              "Three.js",
+              "WebGL"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.manthanut.site/#website",
+            "url": "https://www.manthanut.site/",
+            "name": "Manthan Utekar Portfolio",
+            "description": "Portfolio of Manthan Utekar — Full-Stack Engineer based in Mumbai.",
+            "publisher": {
+              "@id": "https://www.manthanut.site/#person"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.manthanut.site/#profilepage",
+            "url": "https://www.manthanut.site/",
+            "name": "Manthan Utekar | Full-Stack Engineer & Software Developer",
+            "isPartOf": {
+              "@id": "https://www.manthanut.site/#website"
+            },
+            "mainEntity": {
+              "@id": "https://www.manthanut.site/#person"
+            },
+            "dateModified": "2026-11-29",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://www.manthanut.site/#projects",
+            "name": "Selected Projects by Manthan Utekar",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "Eva Bloom",
+                  "description": "Jewelry e-commerce store with product galleries, dynamic cart, secure Razorpay checkout, and real-time inventory management.",
+                  "url": "https://evabloom.in",
+                  "sameAs": "https://github.com/manthanut27/eva-bloom",
+                  "applicationCategory": "ShoppingApplication",
+                  "operatingSystem": "Web",
+                  "author": { "@id": "https://www.manthanut.site/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "BMW M4 GT3",
+                  "description": "Interactive 3D motorsport showcase with 360-degree rotation, paint customizer, and performance specs visualization using WebGL and React Three Fiber.",
+                  "url": "https://bmw-m4.manthanut.site",
+                  "sameAs": "https://github.com/manthanut27/bmw-m4-showcase",
+                  "applicationCategory": "MultimediaApplication",
+                  "operatingSystem": "Web",
+                  "author": { "@id": "https://www.manthanut.site/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "Quiz Application",
+                  "description": "Interactive quiz application covering HTML, CSS, and modern JavaScript with persistent score storage and animated transitions.",
+                  "url": "https://quiz.manthanut.site",
+                  "sameAs": "https://github.com/manthanut27/quiz",
+                  "image": "https://www.manthanut.site/quiz-image.png",
+                  "applicationCategory": "EducationalApplication",
+                  "operatingSystem": "Web",
+                  "author": { "@id": "https://www.manthanut.site/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "React Animations",
+                  "description": "WebGL and scroll animation showcase featuring split-column curtain reveals, clip-path transitions, and a scroll-pinned circular carousel.",
+                  "url": "https://react-animation-xi.vercel.app",
+                  "sameAs": "https://github.com/manthanut27/react-animation",
+                  "image": "https://www.manthanut.site/react-animation.png",
+                  "author": { "@id": "https://www.manthanut.site/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "FitMirror",
+                  "description": "Mobile fitness tracking application with real-time pose estimation for form feedback and workout repetition counting.",
+                  "applicationCategory": "HealthApplication",
+                  "operatingSystem": "iOS, Android",
+                  "author": { "@id": "https://www.manthanut.site/#person" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
 
     <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,6 +203,59 @@
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-orange selection:text-white">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <header>
+          <h1>Manthan Utekar — Full-Stack Engineer &amp; Software Developer</h1>
+          <p>Based in Mumbai, India (IST UTC+5:30). Available for hire (Hybrid / Remote).</p>
+          <p>Building high-performance web applications, resilient backend architectures, and interactive 3D WebGL interfaces with React, Node.js, TypeScript, and Supabase.</p>
+          <nav aria-label="Primary links">
+            <ul>
+              <li><a href="https://www.manthanut.site/resume.pdf">Download Resume (PDF)</a></li>
+              <li><a href="https://github.com/manthanut27">GitHub (@manthanut27)</a></li>
+              <li><a href="https://linkedin.com/in/utkmanthan">LinkedIn</a></li>
+              <li><a href="mailto:manthanut27@gmail.com">manthanut27@gmail.com</a></li>
+            </ul>
+          </nav>
+        </header>
+        <section>
+          <h2>Selected Projects</h2>
+          <ul>
+            <li>
+              <strong>Eva Bloom</strong> — Jewelry e-commerce store with product galleries, dynamic cart, secure Razorpay checkout, Resend emails, Redis caching, Prisma, Supabase, Node.js, and React.
+              (<a href="https://evabloom.in">Live Demo</a> | <a href="https://github.com/manthanut27/eva-bloom">GitHub</a>)
+            </li>
+            <li>
+              <strong>BMW M4 GT3</strong> — Interactive 3D motorsport showcase with 360-degree rotation, paint customizer, and performance specs using Next.js, React Three Fiber (R3F), GSAP, Framer Motion, and Tailwind CSS.
+              (<a href="https://bmw-m4.manthanut.site">Live Demo</a> | <a href="https://github.com/manthanut27/bmw-m4-showcase">GitHub</a>)
+            </li>
+            <li>
+              <strong>Quiz Application</strong> — Interactive HTML, CSS, and modern JavaScript quiz with persistent score storage and GSAP transitions.
+              (<a href="https://quiz.manthanut.site">Live Demo</a> | <a href="https://github.com/manthanut27/quiz">GitHub</a>)
+            </li>
+            <li>
+              <strong>React Animations</strong> — WebGL and scroll animation showcase featuring curtain reveals, clip-path transitions, and a scroll-pinned circular carousel using React, Three.js, R3F, GSAP, Lenis, and GLSL.
+              (<a href="https://react-animation-xi.vercel.app">Live Demo</a> | <a href="https://github.com/manthanut27/react-animation">GitHub</a>)
+            </li>
+            <li>
+              <strong>FitMirror</strong> (In development) — Mobile fitness tracking application with real-time pose estimation for form feedback and repetition counting using TensorFlow.js, React Native, Expo, and Python.
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2>Technical Skills</h2>
+          <ul>
+            <li><strong>Frontend:</strong> React, Next.js, Tailwind CSS, Vite, Framer Motion</li>
+            <li><strong>Backend &amp; Database:</strong> Node.js, Express, Supabase, PostgreSQL, Prisma ORM, Redis, Python</li>
+            <li><strong>DevOps &amp; Tools:</strong> Vercel, GitHub Actions, Razorpay, Zod Validation</li>
+            <li><strong>Creative &amp; 3D:</strong> GSAP, Three.js / WebGL</li>
+          </ul>
+        </section>
+        <footer>
+          <p>Contact: <a href="mailto:manthanut27@gmail.com">manthanut27@gmail.com</a> · Response SLA: &lt; 24 hours · <a href="https://www.manthanut.site/llms.txt">llms.txt</a></p>
+        </footer>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

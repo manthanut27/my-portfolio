@@ -7,6 +7,7 @@ export const NotFound: React.FC = () => {
   useSEO({
     title: '404: Lost in Cyberspace | Manthan Utekar',
     description: "The page you're looking for doesn't exist. Return to Manthan Utekar's portfolio.",
+    noIndex: true,
   });
 
   const navigate = useNavigate();

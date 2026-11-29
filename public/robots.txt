@@ -1,9 +1,10 @@
 # https://www.manthanut.site robots.txt
-# Directives for search crawlers and Googlebot
+# Directives for search crawlers, Googlebot, and AI search/citation bots
 
 User-agent: Googlebot
 Allow: /
 Disallow: /empty
+Disallow: /shadow
 
 User-agent: Googlebot-Image
 Allow: /
@@ -12,10 +13,59 @@ Allow: /*.jpg$
 Allow: /*.jpeg$
 Allow: /*.svg$
 Allow: /*.webp$
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: Bingbot
+Allow: /
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: GPTBot
+Allow: /
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /empty
+Disallow: /shadow
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /empty
+Disallow: /shadow
 
 User-agent: *
 Allow: /
 Disallow: /empty
+Disallow: /shadow
 
 # XML Sitemap Location
 Sitemap: https://www.manthanut.site/sitemap.xml
+# LLMs Context: https://www.manthanut.site/llms.txt

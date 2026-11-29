@@ -62,7 +62,7 @@ const MainPortfolio: React.FC = () => {
       case 'hero':
       default:
         return {
-          title: 'Resume & Case Studies | Manthan Utekar — Full-Stack Engineer',
+          title: 'Manthan Utekar | Full-Stack Engineer & Software Developer',
           description:
             'Explore Manthan Utekar’s engineering credentials, architecture case studies, system performance stats, and full-stack technical background.',
         };
@@ -84,23 +84,25 @@ const MainPortfolio: React.FC = () => {
       />
 
       {/* 2. Professional Section Stack */}
-      <Hero hiringManagerMode={hiringManagerMode} />
+      <main>
+        <Hero hiringManagerMode={hiringManagerMode} />
 
-      <React.Suspense
-        fallback={
-          <div className="w-full min-h-[400px] flex items-center justify-center font-mono text-sm tracking-wider uppercase text-slate-500 bg-slate-100">
-            Loading section...
-          </div>
-        }
-      >
-        <About hiringManagerMode={hiringManagerMode} />
-      </React.Suspense>
+        <React.Suspense
+          fallback={
+            <div className="w-full min-h-[400px] flex items-center justify-center font-mono text-sm tracking-wider uppercase text-slate-500 bg-slate-100">
+              Loading section...
+            </div>
+          }
+        >
+          <About hiringManagerMode={hiringManagerMode} />
+        </React.Suspense>
 
-      <Skills hiringManagerMode={hiringManagerMode} />
+        <Skills hiringManagerMode={hiringManagerMode} />
 
-      <Projects hiringManagerMode={hiringManagerMode} />
+        <Projects hiringManagerMode={hiringManagerMode} />
 
-      <Contact hiringManagerMode={hiringManagerMode} />
+        <Contact hiringManagerMode={hiringManagerMode} />
+      </main>
 
       <Footer />
     </div>
