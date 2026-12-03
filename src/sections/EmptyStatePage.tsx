@@ -22,14 +22,6 @@ export const EmptyStatePage: React.FC = () => {
           icon={<FolderSearch className="w-8 h-8 text-brand-orange" />}
           actionLabel="Return to Portfolio"
           onAction={() => navigate('/')}
-          secondaryActionLabel="Open Terminal"
-          onSecondaryAction={() => {
-            navigate('/');
-            setTimeout(() => {
-              const el = document.getElementById('terminal');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }, 150);
-          }}
         />
 
         <div className="mt-8 text-center font-mono text-xs text-brand-navy/60">

@@ -10,7 +10,6 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = () => {
   const age = useLiveAge();
-  const [availability, setAvailability] = useState<'open' | 'busy'>('open');
   const [showScrollIndicator, setShowScrollIndicator] = useState(true);
   const [isMobileDevice, setIsMobileDevice] = useState(false);
 
@@ -37,53 +36,13 @@ export const Hero: React.FC<HeroProps> = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Fetch availability status from Supabase
-  useEffect(() => {
-    const fetchStatus = async () => {
-      try {
-        const url = import.meta.env.VITE_SUPABASE_URL;
-        const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-        if (url && key) {
-          const res = await fetch(
-            `${url}/rest/v1/site_config?key=eq.availability_status&select=value`,
-            {
-              headers: {
-                apikey: key,
-                Authorization: `Bearer ${key}`,
-              },
-            }
-          );
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data[0]?.value) {
-              setAvailability(data[0].value === 'busy' ? 'busy' : 'open');
-            }
-          }
-        }
-      } catch (err) {
-        console.warn('Failed to query Supabase status, using optimistic default.', err);
-        setAvailability('open');
-      }
-    };
-
-    fetchStatus();
-  }, []);
-
   return (
     <section id="hero" className="relative w-full min-h-[540px] bg-slate-50 overflow-hidden">
-      {/* Top Floating Status Badges (Building FitMirror, Availability, Age) */}
-      <div className="absolute top-18 sm:top-24 left-4 sm:left-8 md:left-12 z-20 flex items-center gap-2 sm:gap-3 pointer-events-auto overflow-x-auto no-scrollbar max-w-[calc(100vw-2rem)] pb-1">
+      {/* Top Floating Status Badges (Building FitMirror, Age) */}
+      <div className="absolute top-18 sm:top-24 left-4 sm:left-8 md:left-12 z-20 flex flex-wrap items-center gap-2 sm:gap-3 pointer-events-auto max-w-[calc(100vw-2rem)]">
         <span className="inline-flex items-center gap-2 bg-slate-900 text-white text-[11px] sm:text-xs font-mono font-medium px-3 py-1.5 rounded-full border border-slate-800 shadow-sm shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
           <span>Building FitMirror</span>
-        </span>
-
-        <span
-          className="inline-flex items-center gap-2 bg-slate-900 text-white text-[11px] sm:text-xs font-mono font-medium px-3 py-1.5 rounded-full border border-slate-800 shadow-sm transition-all duration-300 shrink-0"
-        >
-          <span className={`w-1.5 h-1.5 rounded-full ${availability === 'open' ? 'bg-emerald-400' : 'bg-slate-400'}`} />
-          <span>{availability === 'open' ? 'Available for hire' : 'Currently busy'}</span>
         </span>
 
         <span className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm text-slate-700 text-[11px] sm:text-xs font-mono px-3 py-1.5 rounded-full border border-slate-200/80 shadow-sm shrink-0">
@@ -111,6 +70,8 @@ export const Hero: React.FC<HeroProps> = () => {
         accentColor="#fe6334"
         height="max(100vh, 540px)"
         className="pt-16 sm:pt-20"
+        mobileSculptureScale={0.85}
+        sculptureY={isMobileDevice ? -6 : 0}
         interactive={true}
         particleDensity={isMobileDevice ? 0.6 : 1}
         showCredit={false}

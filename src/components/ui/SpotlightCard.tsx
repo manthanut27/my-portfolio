@@ -4,6 +4,7 @@ import { cn } from '../../lib/utils';
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
+  contentClassName?: string;
   spotlightColor?: string;
   spotlightSize?: number;
 }
@@ -11,6 +12,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
+  contentClassName = '',
   spotlightColor = 'rgba(254, 99, 52, 0.14)',
   spotlightSize = 320,
   ...props
@@ -57,7 +59,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         }}
       />
       {/* Content wrapper with relative z-index to sit above spotlight */}
-      <div className="relative z-10 w-full h-full">
+      <div className={cn('relative z-10 w-full h-full', contentClassName)}>
         {children}
       </div>
     </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Code,
   Globe,
@@ -10,17 +10,17 @@ import {
   Zap,
   ShieldCheck,
   PlayCircle,
-  LayoutGrid,
-  Compass,
+  Pause,
+  Play,
 } from 'lucide-react';
-import { SpotlightCard } from '../components/ui/SpotlightCard';
-import { ScrollReveal, ScrollRevealContainer, ScrollRevealItem } from '../components/ui/ScrollReveal';
+import { ScrollReveal } from '../components/ui/ScrollReveal';
+import { SkillsCanvas, type SkillCategory, type SkillTier } from '../components/ui/SkillsCanvas';
 
 interface SkillItem {
   name: string;
-  category: 'Frontend' | 'Backend & DB' | 'DevOps & Tools' | 'Creative 3D';
-  prof: number;
-  label: 'Confident' | 'Intermediate' | 'Learning';
+  category: SkillCategory;
+  label: SkillTier;
+  summary: string;
   icon: React.ReactNode;
 }
 
@@ -30,34 +30,35 @@ interface SkillsProps {
 
 export const Skills: React.FC<SkillsProps> = () => {
   const [activeTab, setActiveTab] = useState<string>('All');
-  const [viewMode, setViewMode] = useState<'grid' | 'orbit'>('grid');
+  const [selectedSkill, setSelectedSkill] = useState<string>('React');
+  const [paused, setPaused] = useState<boolean>(false);
 
   const skills: SkillItem[] = [
     // Frontend
-    { name: 'React', category: 'Frontend', prof: 90, label: 'Confident', icon: <Code className="w-4 h-4" /> },
-    { name: 'Next.js', category: 'Frontend', prof: 85, label: 'Confident', icon: <Globe className="w-4 h-4" /> },
-    { name: 'Tailwind CSS', category: 'Frontend', prof: 95, label: 'Confident', icon: <Globe className="w-4 h-4" /> },
-    { name: 'Vite', category: 'Frontend', prof: 85, label: 'Confident', icon: <Zap className="w-4 h-4" /> },
-    { name: 'Framer Motion', category: 'Frontend', prof: 70, label: 'Intermediate', icon: <PlayCircle className="w-4 h-4" /> },
+    { name: 'React', category: 'Frontend', label: 'Confident', summary: 'Component architecture, custom hooks, and state-driven UI systems.', icon: <Code className="w-4 h-4" /> },
+    { name: 'Next.js', category: 'Frontend', label: 'Confident', summary: 'SSR, App Router, and performance-focused full-stack web apps.', icon: <Globe className="w-4 h-4" /> },
+    { name: 'Tailwind CSS', category: 'Frontend', label: 'Confident', summary: 'Responsive design tokens, utility systems, and dark/light theming.', icon: <Globe className="w-4 h-4" /> },
+    { name: 'Vite', category: 'Frontend', label: 'Confident', summary: 'Fast local HMR, code-splitting, and optimized production bundles.', icon: <Zap className="w-4 h-4" /> },
+    { name: 'Framer Motion', category: 'Frontend', label: 'Intermediate', summary: 'Accessible scroll reveals, layout transitions, and spring physics.', icon: <PlayCircle className="w-4 h-4" /> },
 
     // Backend & DB
-    { name: 'Node.js', category: 'Backend & DB', prof: 80, label: 'Intermediate', icon: <Terminal className="w-4 h-4" /> },
-    { name: 'Express', category: 'Backend & DB', prof: 85, label: 'Confident', icon: <Terminal className="w-4 h-4" /> },
-    { name: 'Supabase', category: 'Backend & DB', prof: 85, label: 'Confident', icon: <Database className="w-4 h-4" /> },
-    { name: 'PostgreSQL', category: 'Backend & DB', prof: 75, label: 'Intermediate', icon: <Layers className="w-4 h-4" /> },
-    { name: 'Prisma ORM', category: 'Backend & DB', prof: 80, label: 'Intermediate', icon: <Workflow className="w-4 h-4" /> },
-    { name: 'Redis', category: 'Backend & DB', prof: 65, label: 'Intermediate', icon: <Layers className="w-4 h-4" /> },
-    { name: 'Python', category: 'Backend & DB', prof: 45, label: 'Learning', icon: <Cpu className="w-4 h-4" /> },
+    { name: 'Node.js', category: 'Backend & DB', label: 'Intermediate', summary: 'REST APIs, async job pipelines, and server-side integrations.', icon: <Terminal className="w-4 h-4" /> },
+    { name: 'Express', category: 'Backend & DB', label: 'Confident', summary: 'Middleware pipelines, request validation, and webhook handlers.', icon: <Terminal className="w-4 h-4" /> },
+    { name: 'Supabase', category: 'Backend & DB', label: 'Confident', summary: 'PostgreSQL auth, row-level security, and real-time subscriptions.', icon: <Database className="w-4 h-4" /> },
+    { name: 'PostgreSQL', category: 'Backend & DB', label: 'Intermediate', summary: 'Relational schema design, indexing, and transactional queries.', icon: <Layers className="w-4 h-4" /> },
+    { name: 'Prisma ORM', category: 'Backend & DB', label: 'Intermediate', summary: 'Type-safe database clients, migrations, and relation modeling.', icon: <Workflow className="w-4 h-4" /> },
+    { name: 'Redis', category: 'Backend & DB', label: 'Intermediate', summary: 'Low-latency caching, rate limiting, and ephemeral session state.', icon: <Layers className="w-4 h-4" /> },
+    { name: 'Python', category: 'Backend & DB', label: 'Learning', summary: 'Computer vision prototyping and pose-estimation benchmarking.', icon: <Cpu className="w-4 h-4" /> },
 
     // DevOps & Tools
-    { name: 'Vercel', category: 'DevOps & Tools', prof: 90, label: 'Confident', icon: <Globe className="w-4 h-4" /> },
-    { name: 'GitHub Actions', category: 'DevOps & Tools', prof: 75, label: 'Intermediate', icon: <Workflow className="w-4 h-4" /> },
-    { name: 'Razorpay', category: 'DevOps & Tools', prof: 80, label: 'Intermediate', icon: <ShieldCheck className="w-4 h-4" /> },
-    { name: 'Zod Validation', category: 'DevOps & Tools', prof: 85, label: 'Confident', icon: <ShieldCheck className="w-4 h-4" /> },
+    { name: 'Vercel', category: 'DevOps & Tools', label: 'Confident', summary: 'Zero-config edge deployments, serverless functions, and previews.', icon: <Globe className="w-4 h-4" /> },
+    { name: 'GitHub Actions', category: 'DevOps & Tools', label: 'Intermediate', summary: 'Automated type-checking, build verification, and CI workflows.', icon: <Workflow className="w-4 h-4" /> },
+    { name: 'Razorpay', category: 'DevOps & Tools', label: 'Intermediate', summary: 'Secure checkout flows, signature verification, and order webhooks.', icon: <ShieldCheck className="w-4 h-4" /> },
+    { name: 'Zod Validation', category: 'DevOps & Tools', label: 'Confident', summary: 'Strict runtime schema validation for forms and API payloads.', icon: <ShieldCheck className="w-4 h-4" /> },
 
     // Creative 3D
-    { name: 'GSAP', category: 'Creative 3D', prof: 75, label: 'Intermediate', icon: <PlayCircle className="w-4 h-4" /> },
-    { name: 'Three.js / WebGL', category: 'Creative 3D', prof: 40, label: 'Learning', icon: <Globe className="w-4 h-4" /> },
+    { name: 'GSAP', category: 'Creative 3D', label: 'Intermediate', summary: 'Timeline choreography and scroll-pinned motion sequences.', icon: <PlayCircle className="w-4 h-4" /> },
+    { name: 'Three.js / WebGL', category: 'Creative 3D', label: 'Learning', summary: 'Interactive 3D scenes, R3F configurators, and custom GLSL shaders.', icon: <Globe className="w-4 h-4" /> },
   ];
 
   const categories = [
@@ -73,39 +74,22 @@ export const Skills: React.FC<SkillsProps> = () => {
     return s.category === activeTab;
   });
 
-  const renderOrb = (skill: SkillItem, index: number, total: number, radius: number) => {
-    const angle = (index * (Math.PI * 2)) / total;
-    const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius;
+  // Keep selectedSkill synced when switching category tabs
+  useEffect(() => {
+    if (!filteredSkills.some((s) => s.name === selectedSkill) && filteredSkills.length > 0) {
+      setSelectedSkill(filteredSkills[0].name);
+    }
+  }, [activeTab, filteredSkills, selectedSkill]);
 
-    return (
-      <div
-        key={skill.name}
-        className="orb absolute"
-        style={{
-          left: `calc(50% + ${x}px)`,
-          top: `calc(50% + ${y}px)`,
-          transform: 'translate(-50%, -50%)',
-        }}
-      >
-        <span className="text-slate-700">{skill.icon}</span>
+  const activeSkillItem =
+    skills.find((s) => s.name === selectedSkill) || filteredSkills[0] || skills[0];
 
-        <div className="orb-tooltip">
-          <div className="font-space font-semibold text-slate-900 text-xs">
-            {skill.name}
-          </div>
-          <div className="text-[10px] font-mono text-slate-500 mt-0.5">
-            {skill.label} · {skill.prof}%
-          </div>
-          <div className="prof-bar-container">
-            <div
-              className="prof-bar bg-brand-orange"
-              style={{ width: `${skill.prof}%` }}
-            />
-          </div>
-        </div>
-      </div>
-    );
+  const handleSelectSkill = (name: string) => {
+    setSelectedSkill(name);
+    const matched = skills.find((s) => s.name === name);
+    if (matched && activeTab !== 'All' && activeTab !== matched.category) {
+      setActiveTab('All');
+    }
   };
 
   return (
@@ -113,7 +97,7 @@ export const Skills: React.FC<SkillsProps> = () => {
       id="skills"
       className="w-full min-h-screen flex flex-col justify-center px-4 sm:px-6 md:px-16 py-20 bg-slate-50 border-t border-slate-200/80 text-slate-900"
     >
-      <div className="max-w-7xl mx-auto w-full flex flex-col items-start gap-8">
+      <div className="max-w-7xl mx-auto w-full flex flex-col items-start gap-6">
         {/* Section Header */}
         <ScrollReveal>
           <div className="flex flex-col items-start max-w-2xl text-left">
@@ -124,16 +108,15 @@ export const Skills: React.FC<SkillsProps> = () => {
               Skills and technical ecosystem
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
-              Frontend frameworks, backend services, databases, and animation libraries used across client and personal projects.
+              Interactive 4-lane system architecture map across frontend, backend, infrastructure, and 3D engineering.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* View Switcher & Category Tabs */}
+        {/* Category Filter Tabs & Animation Pause Toggle */}
         <ScrollReveal delay={0.05} className="w-full">
-          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-2 rounded-xl border border-slate-200">
-            {/* Category Tabs */}
-            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar w-full sm:w-auto pb-1 sm:pb-0">
+          <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white p-2 rounded-xl border border-slate-200">
+            <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
               {categories.map((cat) => (
                 <button
                   key={cat.value}
@@ -149,107 +132,83 @@ export const Skills: React.FC<SkillsProps> = () => {
               ))}
             </div>
 
-            {/* Grid vs Orbit Mode Toggle */}
-            <div className="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs font-mono">
-              <button
-                onClick={() => setViewMode('grid')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-colors cursor-pointer ${
-                  viewMode === 'grid'
-                    ? 'bg-white text-slate-900 font-medium shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <span>Grid</span>
-              </button>
-              <button
-                onClick={() => setViewMode('orbit')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-colors cursor-pointer ${
-                  viewMode === 'orbit'
-                    ? 'bg-white text-slate-900 font-medium shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                <Compass className="w-3.5 h-3.5" />
-                <span>Orbit</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              aria-pressed={paused}
+              onClick={() => setPaused((p) => !p)}
+              className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-mono text-xs transition-colors cursor-pointer shrink-0"
+            >
+              {paused ? (
+                <>
+                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Play</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Pause</span>
+                </>
+              )}
+            </button>
           </div>
         </ScrollReveal>
 
-        {/* Orbit Mode (Desktop Only) */}
-        {viewMode === 'orbit' ? (
-          <div className="hidden lg:flex relative w-[640px] h-[640px] mx-auto items-center justify-center my-4">
-            <div className="absolute w-20 h-20 bg-slate-900 text-white rounded-full flex flex-col items-center justify-center z-30 border-2 border-slate-200">
-              <span className="font-space font-semibold text-lg">MU</span>
-              <span className="text-[9px] font-mono text-slate-400">Core</span>
+        {/* 2D Canvas System Architecture Map */}
+        <div className="w-full">
+          <SkillsCanvas
+            skills={skills.map(({ name, category, label }) => ({ name, category, label }))}
+            activeCategory={activeTab}
+            selectedSkill={selectedSkill}
+            onSelectSkill={handleSelectSkill}
+            paused={paused}
+          />
+        </div>
+
+        {/* Selected Skill Inspector */}
+        {activeSkillItem && (
+          <div className="w-full bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+            <div className="flex items-start sm:items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+                {activeSkillItem.icon}
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-space font-semibold text-sm sm:text-base text-slate-900">
+                    {activeSkillItem.name}
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-500">
+                    {activeSkillItem.category}
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                  {activeSkillItem.summary}
+                </p>
+              </div>
             </div>
 
-            <div className="orbit-ring w-[220px] h-[220px] border-slate-300" />
-            <div className="absolute w-[220px] h-[220px] animate-spin-slow-reverse group-hover:[animation-play-state:paused]">
-              {skills.slice(0, 4).map((skill, index) =>
-                renderOrb(skill, index, 4, 110)
-              )}
-            </div>
-
-            <div className="orbit-ring w-[400px] h-[400px] border-slate-300" />
-            <div className="absolute w-[400px] h-[400px] animate-spin-slow group-hover:[animation-play-state:paused]">
-              {skills.slice(4, 10).map((skill, index) =>
-                renderOrb(skill, index, 6, 200)
-              )}
-            </div>
-
-            <div className="orbit-ring w-[580px] h-[580px] border-slate-300" />
-            <div className="absolute w-[580px] h-[580px] animate-spin-slow-reverse group-hover:[animation-play-state:paused]">
-              {skills.slice(10).map((skill, index) =>
-                renderOrb(skill, index, skills.length - 10, 290)
-              )}
-            </div>
+            <span className="self-start sm:self-center shrink-0 text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200">
+              {activeSkillItem.label}
+            </span>
           </div>
-        ) : (
-          /* Grid View with Spotlight Cards & Staggered Reveal */
-          <ScrollRevealContainer className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {filteredSkills.map((skill) => (
-              <ScrollRevealItem key={skill.name}>
-                <SpotlightCard className="p-4 flex flex-col justify-between text-left h-full">
-                  <div className="flex items-start justify-between gap-3 mb-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                        {skill.icon}
-                      </div>
-                      <div>
-                        <div className="font-space font-semibold text-sm text-slate-900">
-                          {skill.name}
-                        </div>
-                        <div className="text-[11px] font-mono text-slate-500">
-                          {skill.category}
-                        </div>
-                      </div>
-                    </div>
-
-                    <span className="text-[11px] font-mono text-slate-500 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">
-                      {skill.label}
-                    </span>
-                  </div>
-
-                  {/* Single quiet meter */}
-                  <div className="w-full flex flex-col gap-1 mt-1">
-                    <div className="flex justify-between items-center text-[11px] font-mono text-slate-500">
-                      <span>Proficiency</span>
-                      <span className="font-medium text-slate-800 tabular-nums">{skill.prof}%</span>
-                    </div>
-                    <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-slate-700 rounded-full transition-all duration-700"
-                        style={{ width: `${skill.prof}%` }}
-                      />
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </ScrollRevealItem>
-            ))}
-          </ScrollRevealContainer>
         )}
+
+        {/* Screen-Reader & SSR Skill Index */}
+        <ul className="sr-only" aria-label="Technical skills index">
+          {filteredSkills.map((skill) => {
+            const isSelected = selectedSkill === skill.name;
+            return (
+              <li key={skill.name}>
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectSkill(skill.name)}
+                >
+                  {skill.name} — {skill.label} ({skill.category})
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

@@ -335,7 +335,7 @@ export const Contact: React.FC<ContactProps> = () => {
                         }}
                         className={`w-full px-4 h-11 rounded-xl bg-slate-950/80 border ${
                           nameError ? 'border-red-400 focus:border-red-500' : 'border-slate-800 focus:border-brand-orange'
-                        } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-500 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
+                        } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-400 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
                       />
                       {nameError && (
                         <span id="contact-name-error" role="alert" className="text-xs text-red-400 font-medium mt-0.5 ml-1">
@@ -368,7 +368,7 @@ export const Contact: React.FC<ContactProps> = () => {
                           }}
                           className={`w-full pl-4 pr-10 h-11 rounded-xl bg-slate-950/80 border ${
                             emailError ? 'border-red-400 focus:border-red-500' : 'border-slate-800 focus:border-brand-orange'
-                          } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-500 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
+                          } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-400 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
                         />
                         <Mail className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" aria-hidden="true" />
                       </div>
@@ -388,7 +388,7 @@ export const Contact: React.FC<ContactProps> = () => {
                         >
                           Message
                         </label>
-                        <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+                        <span className="text-[11px] font-mono text-slate-400 tabular-nums">
                           {message.length} / 1000
                         </span>
                       </div>
@@ -406,7 +406,7 @@ export const Contact: React.FC<ContactProps> = () => {
                         }}
                         className={`w-full p-4 h-32 rounded-xl resize-none bg-slate-950/80 border ${
                           messageError ? 'border-red-400 focus:border-red-500' : 'border-slate-800 focus:border-brand-orange'
-                        } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-500 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
+                        } outline-none font-body text-base sm:text-sm text-white placeholder:text-slate-400 focus:bg-slate-950 focus:ring-1 focus:ring-brand-orange/40 transition-all`}
                       />
                       {messageError && (
                         <span id="contact-message-error" role="alert" className="text-xs text-red-400 font-medium mt-0.5 ml-1">

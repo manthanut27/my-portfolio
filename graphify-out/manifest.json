@@ -18,9 +18,9 @@
     "semantic_hash": "75a0286de267d5393020e4439ed72f6a"
   },
   "package.json": {
-    "mtime": 1795941040.273659,
-    "seen": 1795941291.2575893,
-    "ast_hash": "6450f79e2bbd652753a2d9497398756b",
+    "mtime": 1795949008.6305134,
+    "seen": 1795949048.059982,
+    "ast_hash": "2fca2046612374bcf7c7482f7ada61ea",
     "semantic_hash": ""
   },
   "src/App.tsx": {
@@ -28,36 +28,6 @@
     "seen": 1795942078.7392528,
     "ast_hash": "391f2afdb395f6ae0f4a11c57bad9cbf",
     "semantic_hash": ""
-  },
-  "src/components/HMModeToggle.tsx": {
-    "mtime": 1789047123.8238199,
-    "seen": 1795095877.8994598,
-    "ast_hash": "407c69ff7ae49e8d111687d0e6a92ff0",
-    "semantic_hash": ""
-  },
-  "src/components/KanjiOverlay.tsx": {
-    "mtime": 1789046961.4477077,
-    "seen": 1795095877.8994627,
-    "ast_hash": "4b0c70bdf90922d4faa4c9e41b67661c",
-    "semantic_hash": ""
-  },
-  "src/components/KonamiOverlay.tsx": {
-    "mtime": 1789046953.9166903,
-    "seen": 1795095877.8994653,
-    "ast_hash": "4ed1f3a4646f3724043c33b0631d5798",
-    "semantic_hash": ""
-  },
-  "src/components/LoadingScreen.tsx": {
-    "mtime": 1789046945.102739,
-    "seen": 1795095877.8994677,
-    "ast_hash": "8c73d9a7dfe5eab5a371a532df1b5747",
-    "semantic_hash": ""
-  },
-  "src/components/MarqueeStrip.tsx": {
-    "mtime": 1782022574.9218376,
-    "seen": 1795095877.8994699,
-    "ast_hash": "47e42fbe48c7d5c070e00bfc336d5a2d",
-    "semantic_hash": "47e42fbe48c7d5c070e00bfc336d5a2d"
   },
   "src/components/Navbar.tsx": {
     "mtime": 1795939629.4587908,
@@ -71,12 +41,6 @@
     "ast_hash": "7024eedcc33cc24553629db541811517",
     "semantic_hash": ""
   },
-  "src/hooks/useCommandHistory.ts": {
-    "mtime": 1782022574.92354,
-    "seen": 1795095877.8994772,
-    "ast_hash": "e1f9259dd4ba0cba3e48c04236083567",
-    "semantic_hash": "e1f9259dd4ba0cba3e48c04236083567"
-  },
   "src/hooks/useGitHubStats.ts": {
     "mtime": 1782023465.0344424,
     "seen": 1795095877.8994799,
@@ -89,23 +53,11 @@
     "ast_hash": "0f67f45decae93559578ce8d724eb24b",
     "semantic_hash": "0f67f45decae93559578ce8d724eb24b"
   },
-  "src/hooks/useKonami.ts": {
-    "mtime": 1782022574.9246447,
-    "seen": 1795095877.8994846,
-    "ast_hash": "5a3ef8ca60f9e8f5886cf7e1e4af8607",
-    "semantic_hash": "5a3ef8ca60f9e8f5886cf7e1e4af8607"
-  },
   "src/hooks/useLiveAge.ts": {
     "mtime": 1795941935.2720497,
     "seen": 1795942078.7393343,
     "ast_hash": "23ba2978132d3032212d589b36d613da",
     "semantic_hash": ""
-  },
-  "src/hooks/useTypewriter.ts": {
-    "mtime": 1782022574.9266548,
-    "seen": 1795095877.899492,
-    "ast_hash": "467a3f0ae93501e31e644f57e0b0a0f7",
-    "semantic_hash": "467a3f0ae93501e31e644f57e0b0a0f7"
   },
   "src/main.tsx": {
     "mtime": 1795941915.8397763,
@@ -114,33 +66,33 @@
     "semantic_hash": ""
   },
   "src/sections/About.tsx": {
-    "mtime": 1795940984.4071865,
-    "seen": 1795941291.2577152,
-    "ast_hash": "f280dd55eea3d4979d6dd4a1b0cb8172",
+    "mtime": 1795949430.404747,
+    "seen": 1795949463.028021,
+    "ast_hash": "4267784dba9bf45830833a2973e1fd17",
     "semantic_hash": ""
   },
   "src/sections/Contact.tsx": {
-    "mtime": 1795943556.7179594,
-    "seen": 1795943670.744114,
-    "ast_hash": "4b510cfcb52c97f864cbd2062a3feb9d",
+    "mtime": 1795949078.1805015,
+    "seen": 1795949169.937106,
+    "ast_hash": "4e7b13559a4fde7b073f4c4c20d0f081",
     "semantic_hash": ""
   },
   "src/sections/Footer.tsx": {
-    "mtime": 1795941957.5096626,
-    "seen": 1795942078.739365,
-    "ast_hash": "60f90189750cb56317b27f5f44c5044e",
+    "mtime": 1795949079.748521,
+    "seen": 1795949169.9371119,
+    "ast_hash": "efb5c8ef8b04bdc12125849c55a9d952",
     "semantic_hash": ""
   },
   "src/sections/Hero.tsx": {
-    "mtime": 1795943469.9971693,
-    "seen": 1795943670.7441237,
-    "ast_hash": "fac81bf93c0eafb83d50d1da67a1ecc0",
+    "mtime": 1795949032.4488924,
+    "seen": 1795949048.0600178,
+    "ast_hash": "eff0348b121d8c8c9ed0ffae2e2f7577",
     "semantic_hash": ""
   },
   "src/sections/Projects.tsx": {
-    "mtime": 1795943471.990609,
-    "seen": 1795943670.7441294,
-    "ast_hash": "c51c178fe5d2d78a15362556cd3f5445",
+    "mtime": 1795950242.7645485,
+    "seen": 1795950311.675509,
+    "ast_hash": "78fc0d857d3bdb7a5d782162e9950bc5",
     "semantic_hash": ""
   },
   "src/sections/ShadowPage.tsx": {
@@ -150,15 +102,9 @@
     "semantic_hash": ""
   },
   "src/sections/Skills.tsx": {
-    "mtime": 1795105884.8059196,
-    "seen": 1795106210.650723,
-    "ast_hash": "1494f20446d4337d6b505760ddc27664",
-    "semantic_hash": ""
-  },
-  "src/sections/Terminal.tsx": {
-    "mtime": 1795942679.6008103,
-    "seen": 1795942794.1530573,
-    "ast_hash": "4f44499106264b4e86260d4e668d1557",
+    "mtime": 1795950068.1079643,
+    "seen": 1795950113.039653,
+    "ast_hash": "54408e69fd2af68324bbf2372a45bd82",
     "semantic_hash": ""
   },
   "tsconfig.app.json": {
@@ -282,9 +228,9 @@
     "semantic_hash": ""
   },
   "src/sections/EmptyStatePage.tsx": {
-    "mtime": 1795941962.9437473,
-    "seen": 1795942078.7393618,
-    "ast_hash": "d8beb800c7e0e649d6724522955235fd",
+    "mtime": 1795948998.6445982,
+    "seen": 1795949048.0600154,
+    "ast_hash": "b30362a799bb3c99db87277da2d74143",
     "semantic_hash": ""
   },
   "public/robots.txt": {
@@ -297,12 +243,6 @@
     "mtime": 1795098211.59288,
     "seen": 1795098615.8281953,
     "ast_hash": "9582cfafb649d0487c3de7a22ec07cb4",
-    "semantic_hash": ""
-  },
-  "src/components/ui/demo.tsx": {
-    "mtime": 1795098439.836174,
-    "seen": 1795098615.828228,
-    "ast_hash": "4b4b6a392c1a45812c1aba6c3e0cbcec",
     "semantic_hash": ""
   },
   "src/components/ui/liquid-sculpture-hero.tsx": {
@@ -336,9 +276,9 @@
     "semantic_hash": ""
   },
   "src/components/ui/SpotlightCard.tsx": {
-    "mtime": 1795105312.0225282,
-    "seen": 1795106210.6506696,
-    "ast_hash": "2b15b0f06b739a550fc917d0d6c26345",
+    "mtime": 1795949001.9810834,
+    "seen": 1795949048.0599968,
+    "ast_hash": "c40bce7f795e406c38382f456bfe682a",
     "semantic_hash": ""
   },
   "public/google899d4fd2333c5197.html": {
@@ -363,6 +303,18 @@
     "mtime": 1795941916.5990279,
     "seen": 1795942078.739315,
     "ast_hash": "8e81699488cf4f13750958250bb6d896",
+    "semantic_hash": ""
+  },
+  "src/components/ui/SkillsCanvas.tsx": {
+    "mtime": 1795949742.5232515,
+    "seen": 1795949826.9354064,
+    "ast_hash": "07c89b71b752ad87f11f9a2aba892b21",
+    "semantic_hash": ""
+  },
+  "src/components/ui/ProjectsCanvas.tsx": {
+    "mtime": 1795950241.643171,
+    "seen": 1795950311.675439,
+    "ast_hash": "5c7ad28146c1975818e16ea112a76f52",
     "semantic_hash": ""
   }
 }

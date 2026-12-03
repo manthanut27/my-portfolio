@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { useGitHubStats } from '../hooks/useGitHubStats';
 import {
   Github,
-  Trophy,
   Briefcase,
   FileCode,
   Layers,
@@ -102,7 +101,7 @@ export const About: React.FC<AboutProps> = () => {
         </ScrollReveal>
 
         {/* Two-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Column: Narrative Bio & Stat Cards */}
           <div className="lg:col-span-7 flex flex-col gap-5">
             {/* Bio Card with subtle cursor spotlight */}
@@ -133,53 +132,47 @@ export const About: React.FC<AboutProps> = () => {
               </SpotlightCard>
             </ScrollReveal>
 
-            {/* 4x Stat Cards with staggered reveal and NumberTicker */}
-            <ScrollRevealContainer className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {/* 3x Stat Cards with staggered reveal and NumberTicker */}
+            <ScrollRevealContainer className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <ScrollRevealItem>
-                <SpotlightCard className="p-4 flex flex-col items-start text-left h-full">
-                  <Briefcase className="w-4 h-4 text-slate-400 mb-2" />
-                  <span className="font-space font-semibold text-xl text-slate-900 tabular-nums">
-                    <NumberTicker value={6} />
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-500 mt-0.5">
-                    Shipped projects
-                  </span>
+                <SpotlightCard className="p-4 text-left h-full">
+                  <div className="flex flex-col items-start">
+                    <Briefcase className="w-4 h-4 text-slate-400 mb-2" />
+                    <span className="font-space font-semibold text-xl text-slate-900 tabular-nums">
+                      <NumberTicker value={6} />
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-500 mt-0.5">
+                      Shipped projects
+                    </span>
+                  </div>
                 </SpotlightCard>
               </ScrollRevealItem>
 
               <ScrollRevealItem>
-                <SpotlightCard className="p-4 flex flex-col items-start text-left h-full">
-                  <Trophy className="w-4 h-4 text-slate-400 mb-2" />
-                  <span className="font-space font-semibold text-xl text-slate-900 tabular-nums">
-                    <NumberTicker value={1} />
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-500 mt-0.5">
-                    Hawkathon 2026
-                  </span>
+                <SpotlightCard className="p-4 text-left h-full">
+                  <div className="flex flex-col items-start">
+                    <Layers className="w-4 h-4 text-slate-400 mb-2" />
+                    <span className="font-space font-semibold text-xl text-slate-900 tabular-nums">
+                      <NumberTicker value={2} />
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-500 mt-0.5">
+                      Freelance clients
+                    </span>
+                  </div>
                 </SpotlightCard>
               </ScrollRevealItem>
 
               <ScrollRevealItem>
-                <SpotlightCard className="p-4 flex flex-col items-start text-left h-full">
-                  <Layers className="w-4 h-4 text-slate-400 mb-2" />
-                  <span className="font-space font-semibold text-xl text-slate-900 tabular-nums">
-                    <NumberTicker value={2} />
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-500 mt-0.5">
-                    Freelance clients
-                  </span>
-                </SpotlightCard>
-              </ScrollRevealItem>
-
-              <ScrollRevealItem>
-                <SpotlightCard className="p-4 flex flex-col items-start text-left h-full">
-                  <FileCode className="w-4 h-4 text-slate-400 mb-2" />
-                  <span className="font-space font-semibold text-xl text-slate-900 tabular-nums">
-                    {ghLoading ? '—' : <NumberTicker value={evaBloomCommits} />}
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-500 mt-0.5">
-                    Eva Bloom commits
-                  </span>
+                <SpotlightCard className="p-4 text-left h-full">
+                  <div className="flex flex-col items-start">
+                    <FileCode className="w-4 h-4 text-slate-400 mb-2" />
+                    <span className="font-space font-semibold text-xl text-slate-900 tabular-nums">
+                      {ghLoading ? '—' : <NumberTicker value={evaBloomCommits} />}
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-500 mt-0.5">
+                      Eva Bloom commits
+                    </span>
+                  </div>
                 </SpotlightCard>
               </ScrollRevealItem>
             </ScrollRevealContainer>
@@ -205,7 +198,7 @@ export const About: React.FC<AboutProps> = () => {
                     <div className="font-space font-semibold text-base sm:text-lg text-slate-900 tabular-nums">
                       {ghLoading ? '—' : <NumberTicker value={publicRepos} />}
                     </div>
-                    <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 mt-0.5 truncate">
+                    <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 mt-0.5">
                       Repositories
                     </div>
                   </div>
@@ -213,15 +206,15 @@ export const About: React.FC<AboutProps> = () => {
                     <div className="font-space font-semibold text-base sm:text-lg text-slate-900 tabular-nums">
                       {ghLoading ? '—' : <NumberTicker value={stars} />}
                     </div>
-                    <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 mt-0.5 truncate">
-                      Stars received
+                    <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 mt-0.5">
+                      Stars
                     </div>
                   </div>
                   <div className="bg-slate-50 p-2.5 sm:p-3 rounded-lg border border-slate-100">
                     <div className="font-space font-semibold text-base sm:text-lg text-slate-900 tabular-nums">
                       {ghLoading ? '—' : <NumberTicker value={contributions} />}
                     </div>
-                    <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 mt-0.5 truncate">
+                    <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 mt-0.5">
                       Commits 2026
                     </div>
                   </div>
@@ -229,19 +222,20 @@ export const About: React.FC<AboutProps> = () => {
 
                 {/* Heatmap */}
                 <div className="flex flex-col gap-1.5 mt-1">
-                  <div className="flex justify-between items-center text-xs font-mono text-slate-500 px-0.5">
+                  <div className="flex flex-wrap justify-between items-center gap-2 text-[11px] sm:text-xs font-mono text-slate-500 px-0.5">
                     <span className="flex items-center gap-1.5">
-                      <Activity className="w-3.5 h-3.5 text-slate-400" />
-                      <span>52-week contribution matrix</span>
+                      <Activity className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <span className="sm:hidden">52-week matrix</span>
+                      <span className="hidden sm:inline">52-week contribution matrix</span>
                     </span>
-                    <span className="sm:hidden text-[10px] text-slate-400 font-mono">Swipe →</span>
-                    <Magnetic strength={0.2} className="hidden sm:inline-block">
+                    <span className="sm:hidden text-[10px] text-slate-400 font-mono shrink-0 whitespace-nowrap">Swipe →</span>
+                    <Magnetic strength={0.2} className="hidden sm:inline-block shrink-0">
                       <button
                         onClick={() => {
                           localStorage.removeItem('gh_stats');
                           window.location.reload();
                         }}
-                        className="flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-900 transition-colors cursor-pointer px-2 py-0.5 rounded"
+                        className="flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-900 transition-colors cursor-pointer px-2 py-0.5 rounded whitespace-nowrap"
                       >
                         <RefreshCw className="w-3 h-3" />
                         <span>Refresh</span>

@@ -119,11 +119,11 @@ export const Footer: React.FC = () => {
           <div>
             © <span suppressHydrationWarning>{currentYear}</span> Manthan Utekar (<a href="https://www.manthanut.site/" className="hover:text-slate-300 transition-colors">manthanut</a>). All rights reserved.
           </div>
-          <div className="flex items-center gap-2 text-slate-500 flex-wrap justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-slate-500">
             <span>Built with React · TypeScript · Tailwind CSS · WebGL</span>
-            <span aria-hidden="true">·</span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
             <a href="/resume.pdf" className="hover:text-slate-300 transition-colors">Resume</a>
-            <span aria-hidden="true">·</span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
             <a href="/llms.txt" className="hover:text-slate-300 transition-colors">llms.txt</a>
           </div>
         </div>

@@ -1,17 +1,16 @@
 {
   "0": "App.tsx",
   "1": "package.json",
-  "2": "About.tsx",
+  "2": "react",
   "4": "prd.md",
   "6": "Manthan Utekar Resume PDF",
+  "7": "dependencies",
   "8": "quiz-image.png (Project Eva Bloom Quiz)",
-  "9": "dependencies",
-  "10": "PerformanceTier.tsx",
-  "18": "SYSTEM ARCHITECTURE.md",
+  "9": "prerender.mjs",
+  "10": "ProjectsCanvas.tsx",
+  "18": "SkillsCanvas.tsx",
   "20": "react-animation.png (Project BMW M4 Showcase)",
-  "21": "MarqueeStrip.tsx",
-  "22": "useKonami.ts",
+  "21": "Hero.tsx",
   "23": "LiquidEngine",
-  "24": "components.json",
-  "25": "Terminal.tsx"
+  "24": "components.json"
 }
